@@ -1,7 +1,7 @@
 # api.py
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from pathlib import Path
+
 import joblib
 import tensorflow as tf
 import pandas as pd
@@ -14,11 +14,10 @@ app = FastAPI(
     version="1.0.0"
 )
 
-BASE_DIR = Path(__file__).resolve().parent
-PNB_DIR = BASE_DIR.parent / "pynb"
 
-preprocessor = joblib.load(str(PNB_DIR / "preprocessor.pkl"))
-model = tf.keras.models.load_model(str(PNB_DIR / "churn_model.h5"))
+
+preprocessor = joblib.load("preprocessor.pkl")
+model = tf.keras.models.load_model("churn_model.h5")
 
 
 
